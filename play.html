@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potato Please</title>
+<link rel="icon" href="favicon.ico">
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { position: absolute; inset: 0; margin: auto; max-width: 100%; max-height: 100%; aspect-ratio: 1280 / 720;
+           width: 100%; height: auto; outline: none; }
+  @media (min-aspect-ratio: 1280 / 720) { canvas { width: auto; height: 100%; } }
+  #fps { position: fixed; left: 10px; top: 8px; pointer-events: none; display: none; padding: 5px 9px; border-radius: 6px;
+         background: #000000b3; border: 1px solid #ffffff14; color: #f4f4f5; white-space: pre; text-align: right;
+         font: 500 12px/1.35 "Cascadia Mono", "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<canvas id="canvas" width="1280" height="720" tabindex="0"></canvas>
+<script id="unityport-custom-loader" src="custom-loader.js"></script>
+<div id="fps"></div>
+<script>
+  // frame counter: Ctrl+Shift+F toggles it (remembered), ?fps=1 or ?fps=0 in the address overrides
+  (() => {
+    const el = document.getElementById("fps");
+    let on = false;
+    try { const v = localStorage.getItem("uewFps"); if (v !== null) on = v === "1"; } catch (e) {}
+    const q = new URLSearchParams(location.search).get("fps");
+    if (q !== null) on = q !== "0";
+    const show = () => { el.style.display = on ? "block" : "none"; };
+    show();
+    addEventListener("keydown", e => {
+      if (e.ctrlKey && e.shiftKey && e.code === "KeyF") {
+        on = !on; show();
+        try { localStorage.setItem("uewFps", on ? "1" : "0"); } catch (err) {}
+        e.preventDefault(); e.stopImmediatePropagation();
+      }
+    }, true);
+    let last = performance.now(), frames = 0, worst = 0, prev = 0, prevT = last;
+    const tick = now => {
+      const n = (window.Module && Module.uewPresents) || 0;
+      if (n !== prev) { worst = Math.max(worst, now - prevT); prev = n; prevT = now; }
+      if (now - last >= 500) {
+        const fps = (n - frames) * 1000 / (now - last);
+        if (on) el.textContent = `${fps.toFixed(0)} fps
+${fps ? (1000 / fps).toFixed(1) : "0"} ms`;
+        frames = n; last = now; worst = 0;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  })();
+</script>
+<script>
+  const status = { set textContent(t) { window.PortLoader.setStatus(t); } };
+  const parts = ["code/part-000.bin", "code/part-001.bin", "code/part-002.bin", "code/part-003.bin", "code/part-004.bin", "code/part-005.bin", "code/part-006.bin", "code/part-007.bin", "code/part-008.bin", "code/part-009.bin", "code/part-010.bin", "code/part-011.bin", "code/part-012.bin", "code/part-013.bin", "code/part-014.bin", "code/part-015.bin", "code/part-016.bin", "code/part-017.bin", "code/part-018.bin", "code/part-019.bin", "code/part-020.bin", "code/part-021.bin", "code/part-022.bin", "code/part-023.bin", "code/part-024.bin", "code/part-025.bin", "code/part-026.bin", "code/part-027.bin", "code/part-028.bin", "code/part-029.bin", "code/part-030.bin", "code/part-031.bin", "code/part-032.bin", "code/part-033.bin", "code/part-034.bin", "code/part-035.bin", "code/part-036.bin", "code/part-037.bin", "code/part-038.bin", "code/part-039.bin", "code/part-040.bin", "code/part-041.bin"];
+  var Module = { uewDiskCache: false,
+    canvas: document.getElementById("canvas"),
+    arguments: ["--image", "/image.bin", "--root", "/game", "--save", "/save/PotatoPlease", "--exe", "PotatoPlease.exe", "-force-d3d11", "-screen-fullscreen", "0", "-window-mode", "windowed", "-screen-width", "1280", "-screen-height", "720", "-logFile", "-", "-force-gfx-direct", "-job-worker-count", "2"].concat(new URLSearchParams(location.search).getAll("arg")),
+    uewSave: "/save/PotatoPlease",
+    uewSeed: {},
+    uewTiers: {},
+    uewAsyncShaders: false,
+    uewDebugPanel: false,
+    uewNetPlaceholders: false,
+    uewCacheMB: 320,
+    uewGpuMB: 1536,
+    print: t => console.log(t),
+    printErr: t => console.log(t),
+    setStatus: t => { if (t) status.textContent = t; },
+    onRuntimeInitialized: () => { window.PortLoader.starting(); },
+    onAbort: reason => window.PortLoader.fail(reason),
+  };
+  if (parts.length) {
+    // the parts download together and are fed in order to a streaming compile, which runs while they arrive
+    Module.instantiateWasm = (imports, done) => {
+      let got = 0;
+      window.PortLoader.codeTotal(829030691);
+      const sizes = [19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 19922944, 12189987];
+      const pool = new Map();
+      let next = 0, idx = 0, partBytes = 0, reader;
+      const fill = () => {
+        while (next < parts.length && pool.size < 3) {
+          const n = next++;
+          pool.set(n, fetch(parts[n]).then(r => ({r}), error => ({error})));
+        }
+      };
+      fill();
+      const body = new ReadableStream({
+        async pull(ctl) {
+          for (;;) {
+            if (idx >= parts.length) {
+              status.textContent = "Compiling…"; ctl.close(); return;
+            }
+            if (!reader) {
+              const {r,error} = await pool.get(idx);
+              if (error) throw error;
+              if (!r.ok || !r.body) throw new Error(`HTTP ${r.status} for ${parts[idx]}`);
+              reader = r.body.pipeThrough(new DecompressionStream("gzip")).getReader(); partBytes = 0;
+            }
+            const {done,value} = await reader.read();
+            if (!done) {
+              partBytes += value.byteLength; got += value.byteLength;
+              if (partBytes > sizes[idx]) throw new Error(`Unexpected size for ${parts[idx]}`);
+              window.PortLoader.codeProgress(got); ctl.enqueue(value); return;
+            }
+            if (partBytes !== sizes[idx]) throw new Error(`Incomplete ${parts[idx]}`);
+            reader.releaseLock(); reader = null;
+            pool.delete(idx++); fill();
+          }
+        }
+      });
+      WebAssembly.instantiateStreaming(new Response(body, { headers: { "Content-Type": "application/wasm" } }), imports)
+        .then(r => done(r.instance, r.module))
+        .catch(e => { window.PortLoader.fail("Failed to load game code: " + e.message); });
+      return {};
+    };
+  }
+</script>
+<script id="unityport-runtime-options">Module.uewHostOptions={"foldroom":256,"foldfirm":160,"guestmb":7168,"resumefocus":1,"targetfps":60,"framepacing":1};(() => {
+  const restore=()=>{
+    if(document.hidden || !document.hasFocus()) return;
+    if(Module.uewInput) Module.uewInput.push([8,1,0,0,0]);
+  };
+  document.addEventListener('visibilitychange',restore);
+  addEventListener('pageshow',restore);
+})();</script>
+<script src="potato-quality-hd-v2.js"></script>
+<script src="potato-credit.js"></script>
+<script>if (!crossOriginIsolated) throw new Error("This build needs browser isolation. Open index.html on HTTPS to start.");</script>
+<script id="potato-preview-thread-default">
+  (() => {
+    const url = new URL(location.href);
+    if (!url.searchParams.has("pageguest")) {
+      url.searchParams.set("pageguest", "1");
+      history.replaceState(history.state, "", url);
+    }
+  })();
+</script>
+<script src="game.js"></script>
+</body>
+</html>

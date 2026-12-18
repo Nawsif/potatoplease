@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Potato Please</title>
+<style>body{margin:0;display:grid;place-items:center;height:100vh;background:#12100d;color:#eee2cd;font:16px system-ui}main{max-width:30rem;margin:2rem}h1{font-size:1.6rem}</style>
+<main><h1>Potato Please</h1><p id="status">Preparing the game…</p></main>
+<script>
+(async () => {
+  const next = new URL("play.html", location.href);
+  next.search = location.search;
+  next.hash = location.hash;
+  if ("serviceWorker" in navigator && !crossOriginIsolated) {
+    await navigator.serviceWorker.register("./coi-worker.js", { scope: "./" });
+    await Promise.race([navigator.serviceWorker.ready, new Promise((_, reject) => setTimeout(() => reject(new Error("Browser setup timed out. Refresh to retry.")),15000))]);
+  } else if (!crossOriginIsolated) throw new Error("Open this site in an up-to-date browser over HTTPS.");
+  location.replace(next.href);
+})().catch(e => { document.querySelector("#status").textContent = e.message; });
+</script></html>
