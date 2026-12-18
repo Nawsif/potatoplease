@@ -1,8 +1,0 @@
-POTATO PLEASE — STATIC UPLOAD
-
-Copy the contents of this folder into the root of your repository. Include .nojekyll, index.html, play.html, coi-worker.js, code/ and data/. Set Settings → Pages → Deploy from a branch → main → /(root). Then open the site with HTTPS. GitHub Desktop can commit the hidden files normally.
-
-Everything is included. No external asset host, Python server, or extension is required. A first-visit service worker enables game threads. Use the site entry URL, not a file:// URL. Earlier localhost saves stay on localhost.
-
-All files are below 20 MB. The full-quality site is approximately 1.17 GB. GitHub documents a 1 GB published-site cap; chunking avoids per-file limits, not the total size cap. If GitHub refuses the deployment, use a static host that accepts the full size or split assets across two sites. This export is tested locally, not published.
-Only publish games and assets you have permission to distribute.
